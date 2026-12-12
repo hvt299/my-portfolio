@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hứa Viết Thái · Portfolio v6
 
-## Getting Started
+A bilingual (VI/EN) cinematic glass portfolio using Next.js 16 App Router, React 19 and TypeScript. Desktop: full-screen app layout, header navigation, wide central panel, compact footer/player. Mobile: natural vertical scrolling and responsive cards. No slide transitions.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `npm run lint`, `npm run typecheck`, and `npm run build` before deploying. Static export is enabled in `next.config.ts`; production files are written to `out/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customize your information
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit **`data/portfolio.ts`** to change name, contact details, education, projects, repository URLs, CV link, TOEIC score and certificate link. VI/EN interface text is in `components/PortfolioExperience.tsx` (`ui` object). CV supplied for this revision is copied to **`public/cv.pdf`**, so **View CV** works immediately; replace or remove it if you want to publish a different version. It contains your public-facing contact details from the CV.
 
-## Learn More
+**TOEIC Listening & Reading: 630** (the score supplied by the owner). The date of birth is 29/09/2004. The certificate link is blank until you add `toeicCertificateUrl`.
 
-To learn more about Next.js, take a look at the following resources:
+The Facebook profile URL is intentionally blank because no personal URL was supplied. Facebook appears as an unlinked placeholder until `profile.facebook` is populated. The project backend URLs for Christmas Wishes and Tết Countdown are intentionally blank. Add them in `projects[].repos` when known.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Media (your own files)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Place files in:
 
-## Deploy on Vercel
+```text
+public/videos/North_London_Forever.mp4
+public/images/North_London_Forever.jpg
+public/audio/North_London_Forever.mp3
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Additional media files in these directories and nested folders are scanned at build/render time by `app/page.tsx`. Supported: video mp4/webm/ogv/ogg, images jpg/jpeg/png/webp/avif/gif/svg, audio mp3/m4a/wav/ogg/aac/flac. Filename matching for `North_London_Forever` is case-insensitive and prioritizes that track/video/cover. The background video is muted. Other audio files can be selected using the compact player's previous/next buttons. Audio loops indefinitely at the end of the current track. The track `North_London_Forever.mp3` is displayed as **The Angel (North London Forever)** by **Louis Dunford**. Track and artist names scroll continuously in the player; there is no duration display.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Audio autoplay:** Audible playback cannot reliably start without a user gesture. The entry modal intentionally blurs and darkens the underlying interface and offers **Enter & play music** (the click invokes `audio.play()`) or **Continue silently**. If playback fails, the site still opens normally.
+
+The ZIP contains no Arsenal media; keep your own files when merging the source into your local repo.
+
+## Project structure
+
+- `app/page.tsx`: media scanner and server entry.
+- `app/globals.css`: responsive layout, motion, color tokens and component styles.
+- `components/PortfolioExperience.tsx`: bilingual navigation, sections, welcome modal and media player.
+- `data/portfolio.ts`: owner-supplied profile details, education, internships, 7 product groups (including ExamGen PRO, Market App, Grocery Store POS, Dragon Warrior Adventure), skills and editable URLs.
+- `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`: high-contrast MT favicon assets.
+- `public/cv.pdf`: provided CV.
+- `scripts/serve.mjs`: preview static export (`npm run start` after `npm run build`).
+
+No GitHub files were modified or pushed by this package.
+
+## Skills icon system
+
+Skills use a uniform square tile layout. Brand logos are loaded from the Devicon and Simple Icons public CDNs, with a matching generic IT terminal icon if a brand logo is missing or cannot load. No Shields rectangle badges are used inside Skills. For entirely offline logos, replace external URLs in `data/portfolio.ts` with local SVG assets under `public/images`.
+
+## Verification
+
+TypeScript/TSX syntax and CSS parsing are checked during packaging. Full Next.js build, typechecking against installed React/Next types, and browser testing require `npm install` in a network-enabled environment.
